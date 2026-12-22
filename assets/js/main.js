@@ -38,10 +38,10 @@
         '<h3>' + esc(p.name) + '</h3>' +
         '<div class="price">' + inr(p.price) + ' <small>tax included</small></div>' +
         (p.colours && p.colours.length
-          ? '<div style="font-weight:700;color:var(--muted);font-size:15px">Rang: ' + esc(p.colours.join(" • ")) + '</div>' : "") +
-        '<div class="size-label">Size chuno <span>(UK)</span></div>' +
+          ? '<div style="font-weight:700;color:var(--muted);font-size:15px">Colours: ' + esc(p.colours.join(" • ")) + '</div>' : "") +
+        '<div class="size-label">Pick your size <span>(UK)</span></div>' +
         '<div class="sizes">' + sizes + '</div>' +
-        '<button type="button" class="btn btn-red buy">Abhi Kharido <small>• Buy Now</small></button>' +
+        '<button type="button" class="btn btn-red buy">Buy Now <small>• Buy Now</small></button>' +
       '</div>' +
     '</article>';
   }
@@ -60,7 +60,7 @@
       if (!size) {
         var row = card.querySelector(".sizes");
         row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
-        toast("Pehle size chuno — 6, 7, 8, 9 ya 10 dabao");
+        toast("Pick your size first — tap 6, 7, 8, 9 or 10");
         row.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
@@ -70,7 +70,7 @@
 
   function renderGrid(el, list, prefix) {
     if (!list.length) {
-      el.innerHTML = '<div class="empty-msg">Is type ke shoes abhi nahi hain.<br>Upar "Saare Shoes" dabao.</div>';
+      el.innerHTML = '<div class="empty-msg">Is type ke shoes abhi nahi hain.<br>Upar "All Shoes" dabao.</div>';
       return;
     }
     el.innerHTML = list.map(function (p, i) { return cardHTML(p, prefix + "-" + p.id + "-" + i); }).join("");
@@ -81,7 +81,7 @@
 
   /* ---------- filters ---------- */
   var TYPES = [
-    { key: "all", label: "Saare Shoes" },
+    { key: "all", label: "All Shoes" },
     { key: "sports", label: "Sports Shoes" },
     { key: "sneakers", label: "Sneakers" },
     { key: "boots", label: "Boots" },
@@ -111,11 +111,11 @@
 
   /* ---------- reviews (short, from brandembassy.in) ---------- */
   var REVIEWS = [
-    { text: "Quality excellent, size bilkul sahi, delivery smooth.", who: "Rahul Mehta", where: "Mumbai", stars: 5 },
-    { text: "Jo pair chahiye tha wahi mila, packing bhi badhiya thi.", who: "Aarav Shah", where: "Pune", stars: 5 },
-    { text: "Collection premium hai, order time par aa gaya.", who: "Neha Kapoor", where: "Bengaluru", stars: 5 },
-    { text: "Shoes photo se bhi achhe lage, fit perfect tha.", who: "Karan Malhotra", where: "Delhi", stars: 5 },
-    { text: "Browse se checkout tak sab easy tha. Phir se order karungi.", who: "Riya Sharma", where: "Hyderabad", stars: 4 }
+    { text: "Excellent quality, true sizing, smooth delivery.", who: "Rahul Mehta", where: "Mumbai", stars: 5 },
+    { text: "Found the exact pair I wanted, beautifully packed.", who: "Aarav Shah", where: "Pune", stars: 5 },
+    { text: "Premium collection, delivered right on time.", who: "Neha Kapoor", where: "Bengaluru", stars: 5 },
+    { text: "The shoes looked even better in person, perfect fit.", who: "Karan Malhotra", where: "Delhi", stars: 5 },
+    { text: "Everything from browsing to checkout was easy. Will order again.", who: "Riya Sharma", where: "Hyderabad", stars: 4 }
   ];
   document.getElementById("reviewGrid").innerHTML = REVIEWS.slice(0, 3).map(function (r) {
     return '<article class="review" data-reveal><div class="stars">' +
@@ -153,35 +153,35 @@
       var total = p.price * qty;
       var afterCode = Math.round(total * 0.75);
       el.innerHTML =
-        '<h3>Order Karo</h3><div class="sub">Ek minute lagega. Galti ho to WhatsApp par badal denge.</div>' +
+        '<h3>Place Your Order</h3><div class="sub">It takes one minute. Made a mistake? We will fix it on WhatsApp.</div>' +
         '<div class="prod-row"><img src="' + esc(p.image) + '" alt="">' +
           '<div><div class="plain" style="font-weight:800;color:var(--red);font-size:13px;letter-spacing:.1em;text-transform:uppercase">' + esc(p.plain) + '</div>' +
           '<strong style="font-size:21px">' + esc(p.name) + '</strong>' +
           '<div style="font-weight:700;color:var(--muted)">Size: UK ' + size + '</div>' +
           '<div class="pr">' + inr(p.price) + '</div></div></div>' +
-        '<div style="font-weight:800;margin-bottom:8px">Kitne pair chahiye?</div>' +
-        '<div class="qty"><button type="button" id="qMinus" aria-label="Kam karo">−</button>' +
+        '<div style="font-weight:800;margin-bottom:8px">How many pairs?</div>' +
+        '<div class="qty"><button type="button" id="qMinus" aria-label="One less">−</button>' +
           '<strong>' + qty + '</strong>' +
-          '<button type="button" id="qPlus" aria-label="Zyada karo">+</button></div>' +
+          '<button type="button" id="qPlus" aria-label="One more">+</button></div>' +
         '<div class="total"><span>Total</span><span>' + inr(total) + '</span></div>' +
-        '<div class="discount-line"><span>FIRST code ke baad (25% OFF)</span><span>' + inr(afterCode) + '</span></div>' +
+        '<div class="discount-line"><span>After FIRST code (25% OFF)</span><span>' + inr(afterCode) + '</span></div>' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink([
-            "Namaste Brand Embassy! Mujhe ye shoe order karna hai:",
+            "Hello Brand Embassy! I want to order this shoe:",
             "Shoe: " + p.name + " (" + p.plain + ")",
             "Size: UK " + size,
             "Quantity: " + qty,
             "Total: " + inr(total),
-            "FIRST code ke baad: " + inr(afterCode) + " (25% OFF)",
-            "Mera naam aur address main yahi bhej raha hu."
-          ]) + '">WhatsApp Par Order Karo</a>' +
-        '<button type="button" class="btn btn-outline" id="addBagBtn">Bag Mein Daalo — Aur Shoes Dekho</button>' +
-        '<a class="btn btn-black" target="_blank" rel="noopener" href="' + esc(p.url) + '">Website Par Buy Karo</a>' +
-        '<div class="note">₹1,000+ par free delivery • 15 din trial • First order code: <b>FIRST</b></div>';
+            "After FIRST code: " + inr(afterCode) + " (25% OFF)",
+            "I will send my name and address here."
+          ]) + '">Order on WhatsApp</a>' +
+        '<button type="button" class="btn btn-outline" id="addBagBtn">Add to Bag — Keep Shopping</button>' +
+        '<a class="btn btn-black" target="_blank" rel="noopener" href="' + esc(p.url) + '">Buy on the Website</a>' +
+        '<div class="note">Free delivery over ₹1,000 • 15-day trial • First order code: <b>FIRST</b></div>';
       el.querySelector("#qMinus").onclick = function () { if (qty > 1) { qty--; draw(); } };
       el.querySelector("#qPlus").onclick = function () { if (qty < 5) { qty++; draw(); } };
       el.querySelector("#addBagBtn").onclick = function () {
         addToBag(p.id, size, qty); closeSheets();
-        toast("Bag mein daal diya ✓ Size UK " + size);
+        toast("Added to bag ✓ Size UK " + size);
       };
     }
     draw();
@@ -207,11 +207,11 @@
   function openBag() {
     var el = document.getElementById("bagSheetIn");
     if (!bag.length) {
-      el.innerHTML = '<h3>Bag Khaali Hai</h3><div class="sub">Pehle shoe chuno, size dabao, phir "Abhi Kharido".</div>' +
-        '<a class="btn btn-red" href="#shoes" id="bagShopBtn">Shoes Dekho</a>';
+      el.innerHTML = '<h3>Your Bag Is Empty</h3><div class="sub">Pick a shoe, tap your size, then tap "Buy Now".</div>' +
+        '<a class="btn btn-red" href="#shoes" id="bagShopBtn">Shop Shoes</a>';
       el.querySelector("#bagShopBtn").onclick = closeSheets;
     } else {
-      var lines = ["Namaste Brand Embassy! Mujhe ye shoes order karne hain:"];
+      var lines = ["Hello Brand Embassy! I want to order these shoes:"];
       var items = bag.map(function (i, idx) {
         var p = byId(i.id);
         lines.push((idx + 1) + ". " + p.name + " — Size UK " + i.size + " × " + i.qty + " = " + inr(p.price * i.qty));
@@ -219,16 +219,16 @@
           '<div class="grow"><strong>' + esc(p.name) + '</strong>' +
           '<div style="color:var(--muted);font-weight:700">Size UK ' + i.size + ' • ' + i.qty + ' pair</div>' +
           '<strong>' + inr(p.price * i.qty) + '</strong></div>' +
-          '<button type="button" class="rm" data-rm="' + idx + '">Hatao</button></div>';
+          '<button type="button" class="rm" data-rm="' + idx + '">Remove</button></div>';
       }).join("");
       lines.push("Total: " + inr(bagTotal()));
       lines.push("First order code: FIRST (25% OFF)");
-      lines.push("Mera naam aur address main yahi bhej raha hu.");
-      el.innerHTML = '<h3>Your Bag</h3><div class="sub">Sab sahi hai to neeche wala button dabao.</div>' +
+      lines.push("I will send my name and address here.");
+      el.innerHTML = '<h3>Your Bag</h3><div class="sub">All good? Tap the button below.</div>' +
         items +
         '<div class="total" style="margin-top:18px"><span>Total</span><span>' + inr(bagTotal()) + '</span></div>' +
-        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(lines) + '">WhatsApp Par Order Karo</a>' +
-        '<div class="note">₹1,000+ par free delivery • 15 din trial</div>';
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(lines) + '">Order on WhatsApp</a>' +
+        '<div class="note">Free delivery over ₹1,000 • 15-day trial</div>';
       el.querySelectorAll("[data-rm]").forEach(function (b) {
         b.onclick = function () { bag.splice(+b.dataset.rm, 1); saveBag(); drawBagCount(); openBag(); };
       });
@@ -240,7 +240,7 @@
 
   /* ---------- copy code ---------- */
   document.getElementById("copyCode").addEventListener("click", function () {
-    var done = function () { toast("Code copy ho gaya: FIRST ✓"); };
+    var done = function () { toast("Code copied: FIRST ✓"); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText("FIRST").then(done, done);
     } else done();

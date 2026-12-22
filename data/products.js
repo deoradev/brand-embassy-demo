@@ -70,5 +70,5 @@ window.BE_STORE = {
   email: "embassybrand13@gmail.com",
   address: "SCF No. 552, Sector 45-C, Chandigarh 160047",
   offerCode: "FIRST",
-  offerText: "First order par 25% OFF"
+  offerText: "25% OFF on your first order 25% OFF"
 };

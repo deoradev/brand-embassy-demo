@@ -6,9 +6,9 @@ then port to Shopify without rebuilding the design.
 ## Design rules (client brief)
 - Same products, same familiar section order as the current site.
 - Clean + minimal + easy to read: audience includes low-literacy shoppers.
-- Big photo, big price (₹1,999, no decimals), one big red **Abhi Kharido / Buy Now** button.
+- Big photo, big price (₹1,999, no decimals), one big red **Buy Now** button.
 - Size must be chosen (big 6–10 buttons, nothing pre-selected — no wrong-size orders).
-- Plain Hinglish + simple English labels. No hidden menu on phone; sticky bottom bar
+- Plain, simple English labels only (Devanshu, 23 Dec: English-only site, no Hinglish). No hidden menu on phone; sticky bottom bar
   (WhatsApp / Shoes Dekho / Bag).
 - Crazy-but-controlled motion: parallax hero, ghost typography, marquee, scroll reveals.
   `prefers-reduced-motion` respected.
