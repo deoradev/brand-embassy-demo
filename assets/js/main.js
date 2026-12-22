@@ -280,8 +280,6 @@
       rotate: 2, scale: 1, y: -30, ease: "none",
       scrollTrigger: { trigger: "#showcase", start: "top bottom", end: "bottom top", scrub: true }
     });
-    gsap.from(".hero h1", { y: 60, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1 });
-    gsap.from("#heroShoe", { x: 80, opacity: 0, duration: 1.1, ease: "power3.out", delay: 0.25 });
   }
 
   /* ---------- init ---------- */

@@ -50,7 +50,7 @@ nav.main a:hover,nav.main a:active{background:var(--grey)}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase;color:#ffb3b8}
 .eyebrow::before{content:"";width:34px;height:3px;background:var(--red)}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,9.5vw,128px);line-height:.94;text-transform:uppercase;margin:16px 0 18px}
-.hero h1 .red{color:#ff313b;text-shadow:0 6px 34px rgba(227,6,19,.65)}
+.hero h1 .red{background:var(--red);color:#fff;padding:0 .14em;display:inline-block;transform:rotate(-1.2deg);box-shadow:0 16px 44px rgba(227,6,19,.5)}
 .hero p.lead{font-size:clamp(19px,2.4vw,24px);font-weight:600;color:#e9e9e6;max-width:34ch}
 .hero p.lead small{display:block;margin-top:8px;font-size:17px;color:#bdbdb8;font-weight:600}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
@@ -132,9 +132,9 @@ section{padding:78px 0}
 .rail{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail-card{background:#1a1a1a;position:relative;flex:0 0 min(340px,78vw);height:430px;border-radius:30px;overflow:hidden;scroll-snap-align:start;color:#fff;display:flex;align-items:flex-end}
-.rail-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rail-card img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .rail-card:hover img{transform:scale(1.09) rotate(-1deg)}
-.rail-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.82))}
+.rail-card::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.82))}
 .rail-card .r-in{position:relative;z-index:2;padding:26px;width:100%}
 .rail-card .r-count{background:var(--red);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .rail-card h3{font-family:var(--display);font-weight:400;font-size:42px;line-height:1;text-transform:uppercase;margin:12px 0 6px}
@@ -146,7 +146,7 @@ section{padding:78px 0}
 .showcase::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 460px at 50% 46%,rgba(227,6,19,.55),transparent 64%)}
 .showcase .ghost2{position:absolute;top:34px;left:0;white-space:nowrap;font-family:var(--display);font-size:clamp(80px,15vw,210px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.15)}
 .showcase h2{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(48px,9vw,118px);line-height:.95;text-transform:uppercase}
-.showcase h2 .red{color:#ff313b;text-shadow:0 6px 34px rgba(227,6,19,.65)}
+.showcase h2 .red{background:var(--red);color:#fff;padding:0 .14em;display:inline-block;transform:rotate(-1.2deg);box-shadow:0 16px 44px rgba(227,6,19,.5)}
 .showcase .shoe-wrap{position:relative;width:min(760px,92%);margin:44px auto 10px}
 .showcase .shoe-wrap img{width:100%;height:460px;object-fit:cover;border-radius:36px;box-shadow:0 50px 110px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.16)}
 .showcase .words{position:relative;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:36px}
@@ -157,9 +157,9 @@ section{padding:78px 0}
 /* feature banners */
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .feature{background:#1a1a1a;position:relative;border-radius:30px;overflow:hidden;min-height:460px;display:flex;align-items:flex-end;color:#fff}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.feature img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .feature:hover img{transform:scale(1.08)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(0,0,0,.82))}
+.feature::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(0,0,0,.82))}
 .feature .f-in{position:relative;z-index:2;padding:28px}
 .feature h3{font-family:var(--display);font-weight:400;font-size:38px;line-height:1.02;text-transform:uppercase}
 .feature p{font-weight:600;color:#e6e6e1;margin:8px 0 18px;font-size:17px}
