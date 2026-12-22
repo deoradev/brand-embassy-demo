@@ -326,3 +326,10 @@ nav.main a:hover{background:rgba(10,10,10,.88);color:#fff}
   .mobile-nav a:active{background:var(--red);color:#fff}
   section[id],div[id]{scroll-margin-top:158px}
 }
+
+/* v5: announcement + toast visibility fixes */
+.announce button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:#fff}
+.announce b{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:3px}
+.announce .code{background:#fff;color:var(--red);margin-left:2px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.toast{opacity:0;pointer-events:none;transform:translate(-50%,-170px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
