@@ -309,6 +309,23 @@
     });
   });
 
+  /* ---------- mobile nav active state ---------- */
+  var navLinks = document.querySelectorAll(".mobile-nav a");
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    ["top", "best", "shoes", "help"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
   /* ---------- init ---------- */
   renderGrid(document.getElementById("bestGrid"),
     PRODUCTS.filter(function (p) { return p.best; }), "best");

@@ -348,3 +348,13 @@ nav.main a:hover{background:rgba(10,10,10,.88);color:#fff}
 .swipe-progress span{display:block;height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,var(--black),var(--red));transition:width .25s ease}
 .swipe-count{font-size:17px;min-width:58px;text-align:center}
 @media(max-width:640px){.grid.swipe-track .card{flex-basis:84vw}}
+
+/* ===== v7: photo-card structure + glass opacity (QC fixes) ===== */
+.rail-card,.feature{display:block}
+.rail-card img,.feature img{position:relative;z-index:0;width:100%;height:100%;object-fit:cover}
+.rail-card .r-in,.feature .f-in{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.rail-card::after,.feature::after{z-index:1;pointer-events:none}
+header{background:rgba(255,255,255,.88)}
+.mobile-nav{background:rgba(255,255,255,.9)}
+.mobile-bar{background:rgba(14,14,16,.88)}
+.sheet{background:rgba(255,255,255,.97)}
