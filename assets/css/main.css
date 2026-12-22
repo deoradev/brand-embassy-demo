@@ -333,3 +333,18 @@ nav.main a:hover{background:rgba(10,10,10,.88);color:#fff}
 .announce .code{background:#fff;color:var(--red);margin-left:2px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .toast{opacity:0;pointer-events:none;transform:translate(-50%,-170px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== v6: product swipe showcase (Devanshu, 23 Dec) ===== */
+.swipe-hint{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:15px;color:var(--red);background:rgba(227,6,19,.08);border:1px solid rgba(227,6,19,.22);padding:8px 18px;border-radius:999px;margin-bottom:18px;animation:swipeNudge 1.8s ease-in-out infinite}
+@keyframes swipeNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.grid.swipe-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.grid.swipe-track::-webkit-scrollbar{display:none}
+.grid.swipe-track .card{flex:0 0 min(370px,85vw);scroll-snap-align:start}
+.grid.swipe-track .empty-msg{flex:1}
+.swipe-ui{display:flex;align-items:center;gap:16px;margin-top:2px}
+.swipe-arrow{width:56px;height:56px;flex-shrink:0;border-radius:50%;font-size:32px;font-weight:900;line-height:1;background:rgba(255,255,255,.75);backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);border:1px solid rgba(10,10,10,.14);box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(10,10,10,.14);display:grid;place-items:center}
+.swipe-arrow:active{background:var(--red);color:#fff;transform:scale(.94)}
+.swipe-progress{flex:1;height:8px;border-radius:999px;background:var(--grey2);overflow:hidden}
+.swipe-progress span{display:block;height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,var(--black),var(--red));transition:width .25s ease}
+.swipe-count{font-size:17px;min-width:58px;text-align:center}
+@media(max-width:640px){.grid.swipe-track .card{flex-basis:84vw}}

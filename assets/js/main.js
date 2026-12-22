@@ -30,7 +30,7 @@
       return '<button type="button" class="size" data-size="' + s + '" aria-label="Size ' + s + '">' + s + "</button>";
     }).join("");
     return '' +
-    '<article class="card" data-reveal data-key="' + key + '" data-id="' + p.id + '">' +
+    '<article class="card" data-key="' + key + '" data-id="' + p.id + '">' +
       '<div class="ph">' + (p.best ? '<span class="tag">Best Seller</span>' : "") +
         '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + ' — ' + esc(p.plain) + '" loading="lazy"></div>' +
       '<div class="body">' +
@@ -75,7 +75,8 @@
     }
     el.innerHTML = list.map(function (p, i) { return cardHTML(p, prefix + "-" + p.id + "-" + i); }).join("");
     el.querySelectorAll(".card").forEach(wireCard);
-    animateReveals(el);
+    el.scrollLeft = 0;
+    updateSwipeUI(el);
   }
 
   /* ---------- filters ---------- */
@@ -281,6 +282,32 @@
       scrollTrigger: { trigger: "#showcase", start: "top bottom", end: "bottom top", scrub: true }
     });
   }
+
+  /* ---------- swipe showcase UI ---------- */
+  function updateSwipeUI(track) {
+    var ui = document.querySelector('.swipe-ui[data-for="' + track.id + '"]');
+    if (!ui) return;
+    var cards = track.querySelectorAll(".card");
+    var total = cards.length || 1;
+    var cardW = cards.length ? cards[0].offsetWidth + 20 : track.clientWidth;
+    var idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / cardW) + 1));
+    ui.querySelector(".swipe-count").textContent = idx + " / " + total;
+    ui.querySelector(".swipe-progress span").style.width =
+      Math.max(8, (idx / total) * 100) + "%";
+  }
+  document.querySelectorAll(".swipe-track").forEach(function (track) {
+    track.addEventListener("scroll", function () { updateSwipeUI(track); }, { passive: true });
+  });
+  document.querySelectorAll(".swipe-ui").forEach(function (ui) {
+    var track = document.getElementById(ui.dataset.for);
+    ui.querySelectorAll(".swipe-arrow").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = track.querySelector(".card");
+        var step = card ? card.offsetWidth + 20 : track.clientWidth;
+        track.scrollBy({ left: step * (+btn.dataset.dir), behavior: "smooth" });
+      });
+    });
+  });
 
   /* ---------- init ---------- */
   renderGrid(document.getElementById("bestGrid"),
