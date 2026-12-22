@@ -6,6 +6,8 @@
   var PRODUCTS = window.BE_PRODUCTS || [];
   var STORE = window.BE_STORE || {};
   var bag = []; // {id, size, qty}
+  try { bag = JSON.parse(localStorage.getItem("be-bag") || "[]"); } catch (e) { bag = []; }
+  function saveBag() { try { localStorage.setItem("be-bag", JSON.stringify(bag)); } catch (e) {} }
   var selectedSize = {}; // cardKey -> size
 
   var inr = function (n) { return "₹" + n.toLocaleString("en-IN"); };
@@ -134,6 +136,9 @@
     document.body.style.overflow = "";
   }
   overlay.addEventListener("click", closeSheets);
+  document.querySelectorAll(".sheet-close").forEach(function (b) {
+    b.addEventListener("click", closeSheets);
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheets(); });
 
   function waLink(lines) {
@@ -145,6 +150,7 @@
     var el = document.getElementById("buySheetIn");
     function draw() {
       var total = p.price * qty;
+      var afterCode = Math.round(total * 0.75);
       el.innerHTML =
         '<h3>Order Karo</h3><div class="sub">Ek minute lagega. Galti ho to WhatsApp par badal denge.</div>' +
         '<div class="prod-row"><img src="' + esc(p.image) + '" alt="">' +
@@ -157,13 +163,14 @@
           '<strong>' + qty + '</strong>' +
           '<button type="button" id="qPlus" aria-label="Zyada karo">+</button></div>' +
         '<div class="total"><span>Total</span><span>' + inr(total) + '</span></div>' +
+        '<div class="discount-line"><span>FIRST code ke baad (25% OFF)</span><span>' + inr(afterCode) + '</span></div>' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink([
             "Namaste Brand Embassy! Mujhe ye shoe order karna hai:",
             "Shoe: " + p.name + " (" + p.plain + ")",
             "Size: UK " + size,
             "Quantity: " + qty,
             "Total: " + inr(total),
-            "First order code: FIRST (25% OFF)",
+            "FIRST code ke baad: " + inr(afterCode) + " (25% OFF)",
             "Mera naam aur address main yahi bhej raha hu."
           ]) + '">WhatsApp Par Order Karo</a>' +
         '<button type="button" class="btn btn-outline" id="addBagBtn">Bag Mein Daalo — Aur Shoes Dekho</button>' +
@@ -184,7 +191,7 @@
   function addToBag(id, size, qty) {
     var found = bag.find(function (i) { return i.id === id && i.size === size; });
     if (found) found.qty += qty; else bag.push({ id: id, size: size, qty: qty });
-    drawBagCount();
+    saveBag(); drawBagCount();
   }
   function bagTotal() {
     return bag.reduce(function (sum, i) { return sum + byId(i.id).price * i.qty; }, 0);
@@ -222,7 +229,7 @@
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(lines) + '">WhatsApp Par Order Karo</a>' +
         '<div class="note">₹1,000+ par free delivery • 15 din trial</div>';
       el.querySelectorAll("[data-rm]").forEach(function (b) {
-        b.onclick = function () { bag.splice(+b.dataset.rm, 1); drawBagCount(); openBag(); };
+        b.onclick = function () { bag.splice(+b.dataset.rm, 1); saveBag(); drawBagCount(); openBag(); };
       });
     }
     showSheet(bagSheet);
