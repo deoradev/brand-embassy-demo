@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brand Embassy — Shoes &amp; Boots | Easy Order, Ghar Delivery</title>
+<meta name="description" content="Brand Embassy Chandigarh — comfortable shoes, sneakers and boots. Badi photo, saaf price, ek button se order. Pan India delivery.">
+<meta property="og:title" content="Brand Embassy — Engineered to Move">
+<meta property="og:description" content="Shoes, sneakers aur boots. First order par 25% OFF, code FIRST.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Crect x='34' y='12' width='20' height='10' fill='%23e30613'/%3E%3Ctext x='10' y='44' font-family='Arial Black' font-size='26' fill='white'%3EBE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- SECTION: announcement-bar  (Shopify: sections/announcement-bar.liquid) -->
+<div class="announce">
+  <button id="copyCode" type="button" aria-label="Copy discount code FIRST">
+    First order par <b>25% OFF</b><span class="code">FIRST</span><span class="tap">tap = code copy</span>
+  </button>
+</div>
+
+<!-- SECTION: header  (Shopify: sections/header.liquid) -->
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Brand Embassy home">
+      <span class="l1">BRAND<span class="block"></span></span>
+      <span class="l2">EMBASSY</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#shoes">Shoes</a>
+      <a href="#best">Best Sellers</a>
+      <a href="#help">Help</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn wa" href="https://wa.me/919877209272?text=Namaste!%20Mujhe%20shoes%20ke%20baare%20mein%20poochna%20hai." target="_blank" rel="noopener" aria-label="WhatsApp par baat karo">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      </a>
+      <button class="icon-btn" id="openBag" type="button" aria-label="Your bag">
+        <svg viewBox="0 0 24 24"><path d="M6 8V7a6 6 0 1 1 12 0v1h3l-1.2 13.1a1 1 0 0 1-1 .9H5.2a1 1 0 0 1-1-.9L3 8h3zm2 0h8V7a4 4 0 1 0-8 0v1z"/></svg>
+        <span class="bag-count" id="bagCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- SECTION: hero  (Shopify: sections/hero.liquid) -->
+<div class="hero">
+  <div class="hero-ghost" id="heroGhost">BRAND EMBASSY BRAND EMBASSY</div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Chandigarh • Since 2000</span>
+      <h1 data-reveal>Engineered<br>to <span class="red">Move</span></h1>
+      <p class="lead" data-reveal>Comfortable shoes. Saaf price. Ghar baithe order.
+        <small>Sneakers, sports shoes aur boots — size chuno, button dabao, ho gaya.</small>
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-red" href="#shoes">Shoes Dekho ↓</a>
+        <a class="btn btn-white" href="#best">Best Sellers</a>
+      </div>
+      <div class="hero-trust" data-reveal>
+        <span><i></i>₹1,000+ par Free Delivery</span>
+        <span><i></i>15 Din Trial</span>
+        <span><i></i>Pure India Delivery</span>
+      </div>
+    </div>
+    <div class="hero-shoe" id="heroShoe">
+      <div class="frame">
+        <img src="https://brandembassy.in/cdn/shop/files/2_d1c975df-a515-4525-9659-ae9990302e4c.jpg?v=1785207342&width=1200" alt="Brand Embassy sports shoes" fetchpriority="high">
+      </div>
+      <div class="hero-price">
+        <small>Shoes shuru sirf</small>
+        <strong>₹1,999</strong> <span class="off">First order 25% OFF</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Neeche dekho</div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Crafting Since 2000 ✷</span><span>Handmade Shoes ✷</span><span>Make In India ✷</span><span>Pan India Shipping &amp; Exchange ✷</span>
+  </div>
+</div>
+
+<!-- SECTION: trust-badges  (Shopify: sections/trust-badges.liquid) -->
+<section style="padding-bottom:10px">
+  <div class="wrap">
+    <div class="badges">
+      <div class="badge" data-reveal>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h11v10H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></div>
+        <h3>Free Delivery</h3><p>₹1,000 se upar ke order par, pure India mein.</p>
+      </div>
+      <div class="badge" data-reveal>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7v3l5-5-5-5v4z"/></svg></div>
+        <h3>15 Din Trial</h3><p>Pasand na aaye to wapas. Simple.</p>
+      </div>
+      <div class="badge" data-reveal>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 9.5A2.5 2.5 0 1 0 12 6a2.5 2.5 0 0 0 0 5.5z"/></svg></div>
+        <h3>Chandigarh Store</h3><p>Sector 45-C. Call ya WhatsApp karo kabhi bhi.</p>
+      </div>
+      <div class="badge" data-reveal>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.6l6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6z"/></svg></div>
+        <h3>Safe Payment</h3><p>Payment bilkul safe aur secure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: category-rail  (Shopify: sections/collection-list.liquid) -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker">Photo dabao, shoes dekho</div>
+      <h2>Kya Chahiye?</h2>
+      <p>Side mein ghumao aur jo type chahiye usi par tap karo.</p>
+    </div>
+    <div class="rail" data-reveal>
+      <a class="rail-card" href="#shoes" data-filter-link="sports">
+        <img src="https://brandembassy.in/cdn/shop/files/2_d1c975df-a515-4525-9659-ae9990302e4c.jpg?v=1785207342&width=900" alt="Sports shoes" loading="lazy">
+        <span class="r-in"><span class="r-count">5 Shoes</span><h3>Sports</h3><p>Daud aur roz ke kaam ke liye</p><span class="r-go">Dekho →</span></span>
+      </a>
+      <a class="rail-card" href="#shoes" data-filter-link="sneakers">
+        <img src="https://brandembassy.in/cdn/shop/files/2_7be8bef2-6a95-459e-b919-f383ab7612e4.jpg?v=1785208641&width=900" alt="Sneakers" loading="lazy">
+        <span class="r-in"><span class="r-count">3 Shoes</span><h3>Sneakers</h3><p>Style wala roz ka look</p><span class="r-go">Dekho →</span></span>
+      </a>
+      <a class="rail-card" href="#shoes" data-filter-link="boots">
+        <img src="https://brandembassy.in/cdn/shop/files/2_be8dd5e7-6312-42d3-a048-ab81ff1e0c5c.jpg?v=1785197412&width=900" alt="Boots" loading="lazy">
+        <span class="r-in"><span class="r-count">2 Boots</span><h3>Boots</h3><p>Mazboot, har mausam ke liye</p><span class="r-go">Dekho →</span></span>
+      </a>
+      <a class="rail-card" href="#shoes" data-filter-link="casual">
+        <img src="https://brandembassy.in/cdn/shop/files/2_0cc25937-1535-48c3-937f-4877260d80f9.jpg?v=1785200886&width=900" alt="Casual comfort shoes" loading="lazy">
+        <span class="r-in"><span class="r-count">4 Shoes</span><h3>Casual</h3><p>Naram, aaram wala pair</p><span class="r-go">Dekho →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: best-sellers  (Shopify: sections/featured-collection.liquid) -->
+<section id="best">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker">Sabse zyada bikne wale</div>
+      <h2>Best Sellers</h2>
+      <p>Logon ko ye sabse zyada pasand aaye. Size chuno, <b>Abhi Kharido</b> dabao.</p>
+    </div>
+    <div class="grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- SECTION: showcase  (Shopify: sections/showcase.liquid) -->
+<div class="showcase" id="showcase">
+  <div class="ghost2" id="showcaseGhost">NEXT MOVE NEXT MOVE NEXT MOVE</div>
+  <div class="wrap">
+    <h2 data-reveal>Step Into<br>Your <span class="red">Next Move</span></h2>
+    <div class="shoe-wrap" id="showcaseShoe">
+      <img src="https://brandembassy.in/cdn/shop/files/3_36722ff6-aa53-427d-86da-5c9942adb75a.jpg?v=1785198488&width=1300" alt="Brand Embassy sports shoes" loading="lazy">
+    </div>
+    <div class="words" data-reveal>
+      <span>Comfort</span><span class="hot">₹1,999 Se Shuru</span><span>Style</span><span>15 Din Trial</span>
+    </div>
+    <p class="sub" data-reveal>Premium look, seedhi price. Pehla order? Code <b>FIRST</b> se 25% OFF.</p>
+  </div>
+</div>
+
+<!-- SECTION: feature-banners  (Shopify: sections/image-banner.liquid x3) -->
+<section>
+  <div class="wrap">
+    <div class="features">
+      <article class="feature" data-reveal>
+        <img src="https://brandembassy.in/cdn/shop/files/2_8726c883-fd45-486a-9116-4e5bb34c7ad8.jpg?v=1785203930&width=1000" alt="Running shoes" loading="lazy">
+        <div class="f-in">
+          <h3>Built to Perform</h3>
+          <p>Daud ho ya roz ka kaam — pair ko pura support, pura comfort.</p>
+          <a class="btn btn-white" href="#shoes" data-filter-link="sports">Sports Shoes</a>
+        </div>
+      </article>
+      <article class="feature" data-reveal>
+        <img src="https://brandembassy.in/cdn/shop/files/2_7be8bef2-6a95-459e-b919-f383ab7612e4.jpg?v=1785208641&width=1000" alt="Sneakers" loading="lazy">
+        <div class="f-in">
+          <h3>Designed to Stand Out</h3>
+          <p>Saaf design, zyada comfort. Roz pehnne wale sneakers.</p>
+          <a class="btn btn-white" href="#shoes" data-filter-link="sneakers">Sneakers Dekho</a>
+        </div>
+      </article>
+      <article class="feature" data-reveal>
+        <img src="https://brandembassy.in/cdn/shop/files/2_be8dd5e7-6312-42d3-a048-ab81ff1e0c5c.jpg?v=1785197412&width=1000" alt="Boots" loading="lazy">
+        <div class="f-in">
+          <h3>Strong Boots</h3>
+          <p>Mazboot boots, har mausam ke liye. Style bhi, taakat bhi.</p>
+          <a class="btn btn-white" href="#shoes" data-filter-link="boots">Boots Dekho</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: all-products  (Shopify: sections/main-collection.liquid) -->
+<section id="shoes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker">Saare shoes ek jagah</div>
+      <h2>All Shoes</h2>
+      <p>Upar wala button dabao, sirf wahi shoes dikhenge jo chahiye.</p>
+    </div>
+    <div class="chips" id="filterChips" role="tablist" aria-label="Shoe type chuno"></div>
+    <div class="grid" id="allGrid"></div>
+  </div>
+</section>
+
+<!-- SECTION: how-to-order  (Shopify: sections/how-to-order.liquid) -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="how">
+      <div class="wrap" style="width:min(1120px,90%)">
+        <div class="sec-head" data-reveal style="color:#fff">
+          <div class="kicker">Order karna bahut easy hai</div>
+          <h2>Sirf 3 Step</h2>
+        </div>
+        <div class="steps">
+          <div class="step" data-reveal>
+            <div class="num">1</div>
+            <h3>Shoe Chuno</h3>
+            <p>Jo shoe pasand aaye, uski photo dekho. Price bhi saaf likhi hai.</p>
+          </div>
+          <div class="step" data-reveal>
+            <div class="num">2</div>
+            <h3>Size Chuno</h3>
+            <p>Apna size dabao — 6, 7, 8, 9 ya 10. Bade button, galti nahi hogi.</p>
+          </div>
+          <div class="step" data-reveal>
+            <div class="num">3</div>
+            <h3>Abhi Kharido</h3>
+            <p>Laal button dabao. WhatsApp par order ho jayega, shoe ghar aa jayega.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: reviews  (Shopify: sections/reviews.liquid) -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <div class="kicker">Customer kya kehte hain</div>
+      <h2>Every Step Counts</h2>
+      <p>Style bhi, comfort bhi — kharidne walon ki apni baat.</p>
+    </div>
+    <div class="reviews" id="reviewGrid"></div>
+  </div>
+</section>
+
+<!-- SECTION: help  (Shopify: sections/help.liquid) -->
+<section style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="help" id="help">
+      <div class="wrap" style="width:min(900px,90%)">
+        <h2 data-reveal>Samajh Na Aaye?<br>Baat Karo.</h2>
+        <p data-reveal>Size, price ya delivery — kuch bhi poochna ho, call karo ya WhatsApp karo. Hum seedhi bhasha mein samjhayenge.</p>
+        <div class="row" data-reveal>
+          <a class="btn btn-wa" href="https://wa.me/919877209272?text=Namaste!%20Mujhe%20shoes%20order%20karne%20hain." target="_blank" rel="noopener">WhatsApp Karo</a>
+          <a class="btn btn-white" href="tel:+919877209272">Call: 98772 09272</a>
+        </div>
+        <div class="addr">Brand Embassy • SCF No. 552, Sector 45-C, Chandigarh 160047 • embassybrand13@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- SECTION: footer  (Shopify: sections/footer.liquid) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo logo">
+          <span class="l1">BRAND<span class="block"></span></span>
+          <span class="l2">EMBASSY</span>
+        </span>
+        <p style="margin-top:18px;color:#cfcfc9;font-weight:600;max-width:36ch">Crafting since 2000. Handmade shoes, Make in India, pure India mein delivery aur exchange.</p>
+      </div>
+      <div>
+        <h4>Shoes</h4>
+        <ul>
+          <li><a href="#best">Best Sellers</a></li>
+          <li><a href="#shoes">Saare Shoes</a></li>
+          <li><a href="https://brandembassy.in/collections" target="_blank" rel="noopener">Collections</a></li>
+          <li><a href="https://brandembassy.in/collections/all" target="_blank" rel="noopener">Shop by Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="tel:+919877209272">Call: +91 98772 09272</a></li>
+          <li><a href="https://wa.me/919877209272" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://brandembassy.in/policies/refund-policy" target="_blank" rel="noopener">Return / Refund</a></li>
+          <li><a href="https://brandembassy.in/policies/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://brandembassy.in/policies/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.instagram.com/brandembassyshoes" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Note: Brand Embassy ke products popular designs se <b>inspired / recreated</b> hain. Ye original designer brands ke authentic products nahi hain.</span>
+      <span>© 2026 Brand Embassy, Chandigarh. Demo concept site — final store Shopify par banega.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- sticky mobile bar -->
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="https://wa.me/919877209272?text=Namaste!%20Mujhe%20shoes%20order%20karne%20hain." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+    WhatsApp
+  </a>
+  <a class="shop" href="#shoes">Shoes Dekho</a>
+  <button type="button" id="openBagMobile">
+    <svg viewBox="0 0 24 24"><path d="M6 8V7a6 6 0 1 1 12 0v1h3l-1.2 13.1a1 1 0 0 1-1 .9H5.2a1 1 0 0 1-1-.9L3 8h3zm2 0h8V7a4 4 0 1 0-8 0v1z"/></svg>
+    Bag
+    <span class="bag-count" id="bagCountMobile" hidden>0</span>
+  </button>
+</nav>
+
+<!-- buy sheet -->
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="buySheet" role="dialog" aria-modal="true" aria-label="Order karo">
+  <div class="grab"></div>
+  <div class="sheet-in" id="buySheetIn"></div>
+</div>
+<div class="sheet" id="bagSheet" role="dialog" aria-modal="true" aria-label="Your bag">
+  <div class="grab"></div>
+  <div class="sheet-in" id="bagSheetIn"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/products.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
