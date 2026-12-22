@@ -41,7 +41,7 @@
           ? '<div style="font-weight:700;color:var(--muted);font-size:15px">Colours: ' + esc(p.colours.join(" • ")) + '</div>' : "") +
         '<div class="size-label">Pick your size <span>(UK)</span></div>' +
         '<div class="sizes">' + sizes + '</div>' +
-        '<button type="button" class="btn btn-red buy">Buy Now <small>• Buy Now</small></button>' +
+        '<button type="button" class="btn btn-red buy">Buy Now</button>' +
       '</div>' +
     '</article>';
   }

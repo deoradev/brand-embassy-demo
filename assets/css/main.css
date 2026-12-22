@@ -358,3 +358,6 @@ header{background:rgba(255,255,255,.88)}
 .mobile-nav{background:rgba(255,255,255,.9)}
 .mobile-bar{background:rgba(14,14,16,.88)}
 .sheet{background:rgba(255,255,255,.97)}
+
+/* v9: softer bottom fade so size buttons stay readable */
+body::after{height:44px;background:linear-gradient(transparent,rgba(10,10,10,.14))}
